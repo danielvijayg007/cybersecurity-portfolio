@@ -1,38 +1,130 @@
+
 /**
- * Public portfolio settings. Never put passwords, API keys or secrets here.
- * These details are shown on your publicly accessible website.
+ * CYBERSECURITY PORTFOLIO CONFIGURATION
+ * Personal information, education, certifications,
+ * professional links, and downloadable documents.
+ *
+ * IMPORTANT:
+ * Do not store passwords, API keys or private data here.
  */
+
 export const portfolioConfig = {
+
+  // ======================================
+  // PERSONAL INFORMATION
+  // ======================================
+
   fullName: 'DANIEL VIJAY GORREMACHU',
+
   shortName: 'DANIEL GORREMACHU',
+
   role: 'Cybersecurity & VAPT Practitioner',
-  subtitle: 'Cybersecurity Enthusiast  /  VAPT  /  Security Operations',
+
+  subtitle:
+    'Cybersecurity Enthusiast / VAPT / Security Operations',
+
   email: 'danielvijayg.off@gmail.com',
-  linkedIn: 'https://www.linkedin.com/in/danielvijayg007/',
-  github: 'https://github.com/danielvijayg007',
+
+  linkedIn:
+    'https://www.linkedin.com/in/danielvijayg007/',
+
+  github:
+    'https://github.com/danielvijayg007',
+
   location: 'BALLARI, KARNATAKA, INDIA',
+
+
+  // ======================================
+  // EDUCATION
+  // ======================================
+
   education: {
-    qualification: 'MCA (Master of Computer Applications)',
-    institution: 'KARNATAK UNIVERSITY, DHARWAD',
-    graduationYear: '2024', // Examination/completion year; formal degree conferred in 2026.
-    training: 'Cybersecurity With GenAI , NIIT'
+    qualification:
+      'MCA (Master of Computer Applications)',
+
+    institution:
+      'KARNATAK UNIVERSITY, DHARWAD',
+
+    graduationYear: '2024',
+
+    training:
+      'Cybersecurity With GenAI, NIIT'
   },
-  /** Public, redacted degree certificate. Do not publish your original. */
+
+
+  // ======================================
+  // MCA DEGREE CERTIFICATE
+  // ======================================
+
   degreeCredential: {
     title: 'Master of Computer Applications',
+
     university: 'Karnatak University, Dharwad',
+
     examination: 'October 2024',
+
     classification: 'First Class',
+
     conferralDate: '23 April 2026',
+
     image: '/credentials/mca-degree-public.webp',
+
     pdf: '/credentials/mca-degree-public.pdf'
   },
-  /** Add only certifications you have earned and can verify. */
-  certifications: [] as { title: string; issuer: string; year: string; url?: string }[],
-  /** Existing resume PDF. Edit or replace separately if it contains placeholders. */
+
+
+  // ======================================
+  // CERTIFICATIONS AND WORKSHOPS
+  // ======================================
+
+  certifications: [
+    {
+      title: 'Python Using AI Workshop',
+
+      issuer: 'AI FOR TECHIES',
+
+      year: '2025',
+
+      issued: '21 December 2025',
+
+      kind: 'Workshop Completion',
+
+      image:
+        '/credentials/python-using-ai-workshop.png',
+
+      url:
+        '/credentials/python-using-ai-workshop.png'
+    }
+
+  ] as {
+    title: string;
+    issuer: string;
+    year: string;
+    issued?: string;
+    kind?: string;
+    image?: string;
+    url?: string;
+  }[],
+
+
+  // ======================================
+  // RESUME
+  // ======================================
+
   resumePdf: '/resume.pdf',
-  /** Leave blank until a redacted VAPT report is available. */
+
+
+  // ======================================
+  // VAPT CAPSTONE REPORT
+  // ======================================
+
   vaptReportPdf: '',
-  /** Configure a real form provider endpoint here, if needed. */
+
+
+  // ======================================
+  // CONTACT FORM
+  // ======================================
+
   contactFormEndpoint: ''
+
 };
