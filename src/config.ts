@@ -69,15 +69,21 @@ export const portfolioConfig = {
 
     image: '/credentials/mca-degree-public.webp',
 
-    pdf: '/credentials/mca-degree-public.pdf'
+    pdf: '/credentials/mca-degree-public.pdf',
+
+    url: ''
   },
 
 
   // ======================================
-  // CERTIFICATIONS AND WORKSHOPS
+  // CERTIFICATIONS AND DIGITAL BADGES
   // ======================================
 
   certifications: [
+
+    // ----------------------------------
+    // NIIT CYBERSECURITY WITH GENAI
+    // ----------------------------------
 
     {
       title: 'Cybersecurity with GenAI',
@@ -95,6 +101,11 @@ export const portfolioConfig = {
       url: ''
     },
 
+
+    // ----------------------------------
+    // CISCO COURSE CERTIFICATE
+    // ----------------------------------
+
     {
       title: 'Introduction to Cybersecurity',
 
@@ -106,10 +117,15 @@ export const portfolioConfig = {
 
       image: '/credentials/cisco-certificate.png',
 
-      pdf: '/credentials/cisco-certificate.pdf',
+      pdf: '/credentials/Cisco%20Certificate.pdf',
 
       url: ''
     },
+
+
+    // ----------------------------------
+    // CISCO DIGITAL BADGE
+    // ----------------------------------
 
     {
       title: 'Introduction to Cybersecurity',
@@ -124,6 +140,11 @@ export const portfolioConfig = {
 
       url: ''
     },
+
+
+    // ----------------------------------
+    // OPSWAT DIGITAL BADGE
+    // ----------------------------------
 
     {
       title:
@@ -140,6 +161,11 @@ export const portfolioConfig = {
       url: ''
     },
 
+
+    // ----------------------------------
+    // PYTHON USING AI WORKSHOP
+    // ----------------------------------
+
     {
       title: 'Python Using AI Workshop',
 
@@ -154,8 +180,10 @@ export const portfolioConfig = {
       image:
         '/credentials/python-using-ai-workshop.png',
 
-      url:
-        '/credentials/python-using-ai-workshop.png'
+      file:
+        '/credentials/python-using-ai-workshop.png',
+
+      url: ''
     }
 
   ] as {
@@ -165,6 +193,7 @@ export const portfolioConfig = {
     issued?: string;
     kind?: string;
     image?: string;
+    file?: string;
     pdf?: string;
     url?: string;
   }[],
