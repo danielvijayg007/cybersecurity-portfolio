@@ -78,6 +78,68 @@ export const portfolioConfig = {
   // ======================================
 
   certifications: [
+
+    {
+      title: 'Cybersecurity with GenAI',
+
+      issuer: 'NIIT',
+
+      year: '2026',
+
+      kind: 'Professional Training',
+
+      image: '/credentials/niit-cybersecurity.png',
+
+      pdf: '/credentials/niit-cybersecurity.pdf',
+
+      url: ''
+    },
+
+    {
+      title: 'Introduction to Cybersecurity',
+
+      issuer: 'Cisco Networking Academy',
+
+      year: '2025',
+
+      kind: 'Course Certificate',
+
+      image: '/credentials/cisco-certificate.png',
+
+      pdf: '/credentials/cisco-certificate.pdf',
+
+      url: ''
+    },
+
+    {
+      title: 'Introduction to Cybersecurity',
+
+      issuer: 'Cisco Networking Academy',
+
+      year: '2025',
+
+      kind: 'Digital Badge',
+
+      image: '/credentials/cisco-badge.png',
+
+      url: ''
+    },
+
+    {
+      title:
+        'Introduction to Critical Infrastructure Protection (ICIP)',
+
+      issuer: 'OPSWAT',
+
+      year: '2025',
+
+      kind: 'Digital Badge',
+
+      image: '/credentials/opswat-icip-badge.png',
+
+      url: ''
+    },
+
     {
       title: 'Python Using AI Workshop',
 
@@ -103,6 +165,7 @@ export const portfolioConfig = {
     issued?: string;
     kind?: string;
     image?: string;
+    pdf?: string;
     url?: string;
   }[],
 
