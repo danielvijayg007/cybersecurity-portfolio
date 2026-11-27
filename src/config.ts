@@ -1,222 +1,87 @@
-
 /**
- * CYBERSECURITY PORTFOLIO CONFIGURATION
- * Personal information, education, certifications,
- * professional links, and downloadable documents.
- *
- * IMPORTANT:
- * Do not store passwords, API keys or private data here.
+ * Public portfolio settings. Never put passwords, API keys or secrets here.
+ * These details are shown on your publicly accessible website.
  */
-
 export const portfolioConfig = {
-
-  // ======================================
-  // PERSONAL INFORMATION
-  // ======================================
-
   fullName: 'DANIEL VIJAY GORREMACHU',
-
   shortName: 'DANIEL GORREMACHU',
-
   role: 'Cybersecurity & VAPT Practitioner',
-
-  subtitle:
-    'Cybersecurity Enthusiast / VAPT / Security Operations',
-
+  subtitle: 'Cybersecurity Enthusiast  /  VAPT  /  Security Operations',
   email: 'danielvijayg.off@gmail.com',
-
-  linkedIn:
-    'https://www.linkedin.com/in/danielvijayg007/',
-
-  github:
-    'https://github.com/danielvijayg007',
-
+  linkedIn: 'https://www.linkedin.com/in/danielvijayg007/',
+  github: 'https://github.com/danielvijayg007',
   location: 'BALLARI, KARNATAKA, INDIA',
-
-
-  // ======================================
-  // EDUCATION
-  // ======================================
-
   education: {
-    qualification:
-      'MCA (Master of Computer Applications)',
-
-    institution:
-      'KARNATAK UNIVERSITY, DHARWAD',
-
+    qualification: 'MCA (Master of Computer Applications)',
+    institution: 'KARNATAK UNIVERSITY, DHARWAD',
     graduationYear: '2024',
-
-    training:
-      'Cybersecurity With GenAI, NIIT'
+    training: 'Cybersecurity With GenAI, NIIT'
   },
-
-
-  // ======================================
-  // MCA DEGREE CERTIFICATE
-  // ======================================
-
   degreeCredential: {
     title: 'Master of Computer Applications',
-
     university: 'Karnatak University, Dharwad',
-
     examination: 'October 2024',
-
     classification: 'First Class',
-
     conferralDate: '23 April 2026',
-
     image: '/credentials/mca-degree-public.webp',
-
-    pdf: '/credentials/mca-degree-public.pdf',
-
-    url: ''
+    pdf: '/credentials/mca-degree-public.pdf'
   },
-
-
-  // ======================================
-  // CERTIFICATIONS AND DIGITAL BADGES
-  // ======================================
-
+  /** Paths below match the files in public/credentials/. */
   certifications: [
-
-    // ----------------------------------
-    // NIIT CYBERSECURITY WITH GENAI
-    // ----------------------------------
-
     {
-      title: 'Cybersecurity with GenAI',
-
+      title: 'Cybersecurity With GenAI — Advanced Program',
       issuer: 'NIIT',
-
       year: '2026',
-
-      kind: 'Professional Training',
-
-      image: '/credentials/niit-cybersecurity.png',
-
-      pdf: '/credentials/niit-cybersecurity.pdf',
-
-      url: ''
+      issued: '16 November 2026',
+      kind: 'Advanced program completion · 368 hours',
+      image: '/credentials/niit-cybersecurity-with-genai-preview.png',
+      file: '/credentials/niit-cybersecurity-with-genai-certificate.pdf'
     },
-
-
-    // ----------------------------------
-    // CISCO COURSE CERTIFICATE
-    // ----------------------------------
-
     {
       title: 'Introduction to Cybersecurity',
-
       issuer: 'Cisco Networking Academy',
-
-      year: '2025',
-
-      kind: 'Course Certificate',
-
-      image: '/credentials/cisco-certificate.png',
-
-      pdf: '/credentials/Cisco%20Certificate.pdf',
-
-      url: ''
+      year: '2026',
+      issued: '24 November 2026',
+      kind: 'Course certificate + verified digital badge',
+      image: '/credentials/introduction-to-cybersecurity-badge.png',
+      file: '/credentials/introduction-to-cybersecurity-certificate.pdf'
     },
-
-
-    // ----------------------------------
-    // CISCO DIGITAL BADGE
-    // ----------------------------------
-
     {
-      title: 'Introduction to Cybersecurity',
-
+      title: 'Networking Basics',
       issuer: 'Cisco Networking Academy',
-
-      year: '2025',
-
-      kind: 'Digital Badge',
-
-      image: '/credentials/cisco-badge.png',
-
-      url: ''
+      year: '2026',
+      issued: '27 November 2026',
+      kind: 'Course certificate + verified digital badge',
+      image: '/credentials/networking-basics-badge.png',
+      file: '/credentials/networking-basics-certificate.pdf'
     },
-
-
-    // ----------------------------------
-    // OPSWAT DIGITAL BADGE
-    // ----------------------------------
-
     {
-      title:
-        'Introduction to Critical Infrastructure Protection (ICIP)',
-
+      title: 'Introduction to Critical Infrastructure Protection (ICIP)',
       issuer: 'OPSWAT',
-
-      year: '2025',
-
-      kind: 'Digital Badge',
-
-      image: '/credentials/opswat-icip-badge.png',
-
-      url: ''
+      year: '2026',
+      kind: 'Digital badge',
+      image: '/credentials/opswat-icip-badge.png'
     },
-
-
-    // ----------------------------------
-    // PYTHON USING AI WORKSHOP
-    // ----------------------------------
-
     {
       title: 'Python Using AI Workshop',
-
       issuer: 'AI FOR TECHIES',
-
       year: '2025',
-
       issued: '21 December 2025',
-
-      kind: 'Workshop Completion',
-
-      image:
-        '/credentials/python-using-ai-workshop.png',
-
-      file:
-        '/credentials/python-using-ai-workshop.png',
-
-      url: ''
+      kind: 'Workshop completion',
+      image: '/credentials/python-using-ai-workshop.png'
     }
-
   ] as {
     title: string;
     issuer: string;
-    year: string;
-    issued?: string;
-    kind?: string;
+    year?: string;
+    url?: string;
     image?: string;
     file?: string;
     pdf?: string;
-    url?: string;
+    issued?: string;
+    kind?: string;
   }[],
-
-
-  // ======================================
-  // RESUME
-  // ======================================
-
   resumePdf: '/resume.pdf',
-
-
-  // ======================================
-  // VAPT CAPSTONE REPORT
-  // ======================================
-
-  vaptReportPdf: '',
-
-
-  // ======================================
-  // CONTACT FORM
-  // ======================================
-
+  vaptReportPdf: '/credentials/VAPT-Report.pdf',
   contactFormEndpoint: ''
-
 };

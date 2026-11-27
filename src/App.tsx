@@ -21,6 +21,7 @@ const links = [
   { label: 'Projects', href: '#projects' },
   { label: 'Evidence', href: '#evidence' },
   { label: 'Education', href: '#education' },
+  { label: 'Certificates', href: '#certificates' },
   { label: 'Contact', href: '#contact' }
 ];
 
@@ -1205,45 +1206,24 @@ function EvidenceGallery({ selectedId, setSelectedId }: {
   );
 }
 
-/** Updated education and credentials section with image, PDF and verification support. */
+/** Education and enlarged professional credential gallery. */
 function Education() {
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [selectedCertification, setSelectedCertification] = useState<PortfolioCertification | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const certifications = profile.certifications as PortfolioCertification[];
+  const credential = mcaDegree;
 
   useEffect(() => {
     if (!previewOpen) return;
-
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const oldOverflow = document.body.style.overflow;
-
     document.body.style.overflow = 'hidden';
     closeButton.current?.focus();
-
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setPreviewOpen(false);
-
-      if (event.key === 'Tab') {
-        const modal = document.getElementById('degree-preview-dialog');
-        const items = Array.from(modal?.querySelectorAll<HTMLElement>('button, a[href]') || []);
-
-        if (!items.length) return;
-
-        const first = items[0];
-        const last = items[items.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
     };
-
     window.addEventListener('keydown', onKey);
-
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = oldOverflow;
@@ -1251,269 +1231,113 @@ function Education() {
     };
   }, [previewOpen]);
 
-  const credential = mcaDegree;
-
   return (
-    <section id="education" className="section-pad bg-white dark:bg-[#0d1920]">
-      <div className="container-wide">
-        <Reveal>
-          <SectionHeading
-            index="07"
-            eyebrow="Background / Credentials"
-            title={<>Education & <span className="text-teal-600">verification.</span></>}
-            description="A documented academic qualification and a separate area for professional credentials. Only earned certifications are listed."
-          />
-        </Reveal>
-
-        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+    <>
+      <section id="education" className="section-pad bg-white dark:bg-[#0d1920]">
+        <div className="container-wide">
           <Reveal>
-            <div className="h-full rounded-[24px] border border-slate-200 bg-white p-7 dark:border-slate-700 dark:bg-[#14232c]">
-              <div className="flex items-center gap-3">
-                <IconBox name="book" />
-                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">Education</h3>
-              </div>
-
-              <div className="mt-7 space-y-5">
-                <div>
-                  <div className="detail-label">Qualification</div>
-                  <p className="mt-1 text-sm font-bold text-slate-800 dark:text-white">{mcaDegree.qualification}</p>
-                </div>
-
-                <div>
-                  <div className="detail-label">University</div>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{mcaDegree.university}</p>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <div className="detail-label">Degree awarded</div>
-                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{credential.conferralDate}</p>
-                  </div>
-                  <div>
-                    <div className="detail-label">Academic result</div>
-                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{credential.classification}</p>
-                  </div>
-                </div>
-
-                <div className="border-t border-slate-100 pt-5 dark:border-slate-700">
-                  <div className="detail-label">Cybersecurity training</div>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{profile.education.training}</p>
-                </div>
-              </div>
-            </div>
+            <SectionHeading
+              index="07"
+              eyebrow="Academic background"
+              title={<>Education & <span className="text-teal-600">qualification.</span></>}
+              description="Academic education and professional learning, presented separately for clarity."
+            />
           </Reveal>
-
           <Reveal delay={.08}>
-            <div className="h-full rounded-[24px] border border-slate-200 bg-white p-7 dark:border-slate-700 dark:bg-[#14232c]">
-              <div className="flex items-center gap-3">
-                <IconBox name="shield-check" />
-                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">Professional certifications</h3>
+            <article className="mt-10 grid items-center gap-7 rounded-[24px] border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-[#14232c] sm:p-7 lg:grid-cols-[220px_1fr] lg:gap-10">
+              <button type="button" onClick={() => setPreviewOpen(true)} aria-label="Enlarge MCA degree certificate" className="group relative mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-ring dark:border-slate-700">
+                <img src={credential.image} alt="Public redacted MCA degree certificate" className="h-[290px] w-full rounded-lg object-contain" loading="lazy" decoding="async" />
+                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-slate-900 shadow-md"><Eye size={15} /> Enlarge</span>
+              </button>
+              <div>
+                <span className="inline-flex rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.1em] text-teal-800 dark:border-teal-900 dark:bg-teal-950 dark:text-teal-300">Academic degree</span>
+                <h3 className="mt-4 text-xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-2xl">{credential.title} (MCA)</h3>
+                <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">{credential.university}</p>
+                <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">Examination: {credential.examination} · {credential.classification} · Conferred: {credential.conferralDate}.</p>
+                <p className="mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">The public copy redacts personal registration details and document identifiers.</p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a href={credential.pdf} target="_blank" rel="noopener noreferrer" className="button button-primary"><FileText size={17} /> View degree PDF <ExternalLink size={14} /></a>
+                  <a href={credential.pdf} download="MCA-Degree-Public-Redacted.pdf" className="button button-outline"><Download size={17} /> Download public copy</a>
+                </div>
               </div>
-
-              {certifications.length ? (
-                <div className="mt-7 grid gap-4">
-                  {certifications.map((c, i) => {
-                    const documentUrl = c.file || c.pdf;
-
-                    return (
-                      <article
-                        key={`${c.title}-${i}`}
-                        className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/40"
-                      >
-                        <div className="flex flex-col gap-4 sm:flex-row">
-                          {c.image ? (
-                            <a
-                              href={c.image}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="block h-28 w-full shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white sm:w-36"
-                              aria-label={`Open image for ${c.title}`}
-                            >
-                              <img
-                                src={c.image}
-                                alt={`${c.title} certificate or badge`}
-                                className="h-full w-full object-contain"
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </a>
-                          ) : (
-                            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-white text-teal-600 dark:bg-slate-800 dark:text-teal-400">
-                              <FileCheck2 size={30} />
-                            </div>
-                          )}
-
-                          <div className="min-w-0 flex-1">
-                            <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                              {c.title}
-                            </h4>
-
-                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                              {[c.issuer || 'Issuer not specified', c.kind, c.year]
-                                .filter(Boolean)
-                                .join(' · ')}
-                            </p>
-
-                            <div className="mt-4 flex flex-wrap gap-2">
-                              {documentUrl && (
-                                <a
-                                  href={documentUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="button button-outline text-xs"
-                                >
-                                  <FileText size={15} />
-                                  View certificate
-                                </a>
-                              )}
-
-                              {c.url && (
-                                <a
-                                  href={c.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="button button-outline text-xs"
-                                >
-                                  <ExternalLink size={15} />
-                                  Verify credential
-                                </a>
-                              )}
-                            </div>
-
-                            {!documentUrl && !c.url && (
-                              <p className="mt-3 text-[11px] leading-5 text-slate-500 dark:text-slate-400">
-                                Certificate file or verification link has not been added yet.
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="mt-7 flex min-h-49 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-7 text-center dark:border-slate-700 dark:bg-slate-900/50">
-                  <FileCheck2 size={28} className="text-slate-400" />
-                  <p className="mt-4 text-sm font-bold text-slate-700 dark:text-slate-200">
-                    No professional certifications listed yet
-                  </p>
-                  <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">
-                    Add only earned, verifiable credentials to <code>src/config.ts</code>. The MCA is an academic degree, not a cybersecurity certification.
-                  </p>
-                </div>
-              )}
-            </div>
+            </article>
           </Reveal>
         </div>
+      </section>
 
-        <Reveal delay={.1}>
-          <article className="mt-6 grid items-center gap-7 rounded-[24px] border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-[#14232c] sm:p-7 lg:grid-cols-[220px_1fr] lg:gap-10">
-            <button
-              type="button"
-              onClick={() => setPreviewOpen(true)}
-              aria-label="Enlarge redacted MCA degree certificate image"
-              className="group relative mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-ring dark:border-slate-700"
-            >
-              <img
-                src={credential.image}
-                alt="Public redacted preview of MCA degree certificate issued by Karnatak University"
-                className="h-[290px] w-full rounded-lg object-contain"
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-slate-900 shadow-md">
-                <Eye size={15} /> Enlarge
-              </span>
-            </button>
-
-            <div>
-              <span className="inline-flex rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.1em] text-teal-800 dark:border-teal-900 dark:bg-teal-950 dark:text-teal-300">
-                Academic degree · document preview
-              </span>
-
-              <h3 className="mt-4 text-xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-2xl">
-                {credential.title} (MCA)
-              </h3>
-
-              <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                {credential.university}
-              </p>
-
-              <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                Examination: {credential.examination} · {credential.classification} · Conferred: {credential.conferralDate}.
-              </p>
-
-              <p className="mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">
-                This public copy redacts registration numbers, family details, document identifiers and security markings. The original certificate is not published.
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a href={credential.pdf} target="_blank" rel="noopener noreferrer" className="button button-primary">
-                  <FileText size={17} /> View certificate PDF <ExternalLink size={14} />
-                </a>
-                <a href={credential.pdf} download="MCA-Degree-Public-Redacted.pdf" className="button button-outline">
-                  <Download size={17} /> Download public copy
-                </a>
-              </div>
+      <section id="certificates" className="section-pad bg-[#f8fafc] dark:bg-[#0a151c]">
+        <div className="container-wide">
+          <Reveal>
+            <SectionHeading
+              index="08"
+              eyebrow="Professional development"
+              title={<>Certificates & <span className="text-teal-600">digital badges.</span></>}
+              description="Course certificates, digital badges and workshop achievements. Select a preview to enlarge it; use the document and verification links on each card."
+            />
+          </Reveal>
+          {certifications.length ? (
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {certifications.map((c, i) => {
+                const documentUrl = c.file || c.pdf;
+                return (
+                  <Reveal key={`${c.title}-${i}`} delay={Math.min(i * .035, .18)}>
+                    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-[#14232c]">
+                      <button type="button" onClick={() => c.image && setSelectedCertification(c)} disabled={!c.image} className="group relative flex h-64 w-full items-center justify-center overflow-hidden border-b border-slate-100 bg-slate-50 p-4 text-left disabled:cursor-default dark:border-slate-700 dark:bg-slate-900/60" aria-label={`Enlarge ${c.title} preview`}>
+                        {c.image ? <img src={c.image} alt={`${c.title} ${c.kind || 'credential'} preview`} className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" decoding="async" /> : <FileCheck2 size={44} className="text-teal-600" />}
+                        {c.image && <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-slate-800 shadow"><Eye size={14} /> Enlarge preview</span>}
+                      </button>
+                      <div className="flex flex-1 flex-col p-5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {c.kind && <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[10px] font-bold text-teal-800 dark:bg-teal-950 dark:text-teal-300">{c.kind}</span>}
+                          {c.year && <span className="text-[11px] text-slate-500 dark:text-slate-400">{c.year}</span>}
+                        </div>
+                        <h3 className="mt-3 text-base font-extrabold leading-6 text-slate-900 dark:text-white">{c.title}</h3>
+                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{c.issuer || 'Issuer not specified'}</p>
+                        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                          {documentUrl && <a href={documentUrl} target="_blank" rel="noopener noreferrer" className="button button-outline text-xs"><FileText size={14} /> View certificate</a>}
+                          {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className="button button-primary text-xs"><ExternalLink size={14} /> Verify credential</a>}
+                          {!documentUrl && !c.url && <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">Add a certificate file or official verification URL in src/config.ts.</p>}
+                        </div>
+                      </div>
+                    </article>
+                  </Reveal>
+                );
+              })}
             </div>
-          </article>
-        </Reveal>
-      </div>
+          ) : <p className="mt-8 text-sm text-slate-500">No credentials have been added yet.</p>}
+        </div>
+      </section>
 
       <AnimatePresence>
         {previewOpen && (
-          <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 p-4 sm:p-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onMouseDown={e => {
-              if (e.target === e.currentTarget) setPreviewOpen(false);
-            }}
-          >
-            <div
-              id="degree-preview-dialog"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Redacted MCA degree certificate preview"
-              className="relative flex max-h-[96vh] w-full max-w-[760px] flex-col items-center rounded-2xl bg-white p-4 shadow-2xl dark:bg-[#14232c] sm:p-6"
-            >
-              <div className="mb-3 flex w-full items-center justify-between gap-4">
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                  MCA degree · Public redacted preview
-                </p>
-                <button
-                  ref={closeButton}
-                  type="button"
-                  onClick={() => setPreviewOpen(false)}
-                  aria-label="Close certificate preview"
-                  className="icon-button"
-                >
-                  <X size={19} />
-                </button>
-              </div>
-
-              <img
-                src={credential.image}
-                alt="Enlarged public redacted MCA certificate"
-                className="max-h-[75vh] w-auto max-w-full rounded-lg object-contain"
-              />
-
-              <a
-                href={credential.pdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-teal-700 hover:underline dark:text-teal-400"
-              >
-                <FileText size={15} /> Open PDF copy <ExternalLink size={14} />
-              </a>
+          <motion.div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 p-4 sm:p-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) setPreviewOpen(false); }}>
+            <div role="dialog" aria-modal="true" aria-label="MCA degree certificate preview" className="relative flex max-h-[96vh] w-full max-w-[760px] flex-col items-center rounded-2xl bg-white p-4 shadow-2xl dark:bg-[#14232c] sm:p-6">
+              <div className="mb-3 flex w-full items-center justify-between gap-4"><p className="text-xs font-bold text-slate-800 dark:text-slate-200">MCA degree · Public redacted preview</p><button ref={closeButton} type="button" onClick={() => setPreviewOpen(false)} aria-label="Close preview" className="icon-button"><X size={19} /></button></div>
+              <img src={credential.image} alt="Enlarged public redacted MCA certificate" className="max-h-[75vh] w-auto max-w-full rounded-lg object-contain" />
+              <a href={credential.pdf} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-teal-700 hover:underline dark:text-teal-400"><FileText size={15} /> Open PDF copy <ExternalLink size={14} /></a>
             </div>
           </motion.div>
         )}
+        {selectedCertification && (
+          <Modal title={`${selectedCertification.title} preview`} onClose={() => setSelectedCertification(null)} wide>
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">{selectedCertification.title}</h3>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{[selectedCertification.issuer, selectedCertification.kind, selectedCertification.year].filter(Boolean).join(' · ')}</p>
+              </div>
+              {selectedCertification.image && <img src={selectedCertification.image} alt={`${selectedCertification.title} enlarged preview`} className="mx-auto max-h-[68vh] w-full rounded-xl bg-slate-50 object-contain p-2 dark:bg-slate-900" />}
+              <div className="flex flex-wrap gap-2">
+                {(selectedCertification.file || selectedCertification.pdf) && <a className="button button-primary" href={selectedCertification.file || selectedCertification.pdf} target="_blank" rel="noopener noreferrer"><FileText size={15} /> Open certificate</a>}
+                {selectedCertification.url && <a className="button button-outline" href={selectedCertification.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={15} /> Verify credential</a>}
+              </div>
+            </div>
+          </Modal>
+        )}
       </AnimatePresence>
-    </section>
+    </>
   );
 }
+
 
 function Resume() {
   return (
@@ -1523,26 +1347,32 @@ function Resume() {
           <div className="mb-4 inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-teal-300">
             <FileText size={15} /> Career profile
           </div>
+
           <h2 className="max-w-[780px] text-[clamp(1.7rem,3.3vw,2.75rem)] font-extrabold tracking-[-.045em]">
             A concise resume for security-focused opportunities.
           </h2>
+
           <p className="mt-4 max-w-[760px] text-sm leading-7 text-slate-300">
-            Professional summary, assessment methods, hands-on lab projects, technical skills, education and contact placeholders—prepared for verification before submission.
+            Professional summary, assessment methods, hands-on lab projects,
+            technical skills, education and contact details.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
-          <a href={profile.resumePdf} download className="button bg-teal-500 text-white hover:bg-teal-600">
-            <FileDown size={17} /> Download PDF draft
-          </a>
-          <a href="?view=resume" target="_blank" rel="noopener noreferrer" className="button border border-white/20 text-white hover:bg-white/10">
-            <Printer size={17} /> Print-friendly view
+          <a
+            href="?view=resume"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="button bg-teal-500 text-white hover:bg-teal-600"
+          >
+            <FileDown size={17} /> View / Download Resume
           </a>
         </div>
       </div>
     </section>
   );
 }
+
 
 function Contact() {
   const [form, setForm] = useState({
