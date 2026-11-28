@@ -2,7 +2,7 @@ import type { Evidence, Finding, Phase, Project, SkillGroup, Tool } from './type
 
 export const skillGroups: SkillGroup[] = [
   { title: 'Offensive Security', icon: 'crosshair', description: 'Discovery, controlled validation and impact analysis', skills: ['Vulnerability assessment', 'Penetration testing methodology', 'Network enumeration', 'Service discovery', 'Web security testing', 'SQL injection testing', 'Local File Inclusion testing', 'Controlled exploitation'] },
-  { title: 'Defensive Security', icon: 'shield', description: 'Endpoint visibility, validation and remediation', skills: ['Security monitoring concepts', 'Windows event log analysis', 'Wazuh agent configuration', 'Antivirus detection validation', 'Security hardening', 'Vulnerability remediation'] },
+  { title: 'Defensive Security', icon: 'shield', description: 'Endpoint visibility, validation and remediation', skills: ['Security monitoring concepts', 'Windows event log analysis', 'Wazuh agent configuration', 'Antivirus detection validation', 'Security hardening', 'Vulnerability remediation','Phishing email analysis','Email authentication analysis','Indicator of compromise extraction','Threat intelligence analysis','Risk scoring'] },
   { title: 'Digital Forensics', icon: 'scan', description: 'Artifact analysis and repeatable evidence handling', skills: ['Memory forensics concepts', 'Volatility Framework', 'Evidence acquisition concepts', 'SHA-256 integrity verification', 'Forensic documentation'] },
   { title: 'Network Security', icon: 'network', description: 'Packet-level analysis and virtual infrastructure', skills: ['Wireshark', 'TCP/IP analysis', 'Network traffic inspection', 'Network troubleshooting', 'Virtual network configuration'] },
   { title: 'Security Governance', icon: 'book', description: 'Framework-informed analysis and reporting', skills: ['NIST Cybersecurity Framework', 'NIST SP 800-53', 'CIS Critical Security Controls', 'ISO/IEC 27001 familiarity', 'OWASP Web Security Testing Guide', 'MITRE ATT&CK familiarity'] }
@@ -23,7 +23,11 @@ export const tools: Tool[] = [
   { name: 'Linux CLI', group: 'Command-line workflow', icon: 'terminal' },
   { name: 'GNS3', group: 'Network simulation', icon: 'network' },
   { name: 'Aircrack-ng', group: 'Wireless capture analysis', icon: 'wifi' },
-  { name: 'Splunk SOAR', group: 'Playbook design / simulation only', note: 'Conceptual', icon: 'workflow' }
+  { name: 'Splunk SOAR', group: 'Playbook design / simulation only', note: 'Conceptual', icon: 'workflow' },
+  { name: 'Python', group: 'Security tool development', icon: 'code' },
+  { name: 'Email Parsing', group: 'Phishing analysis', icon: 'mail' },
+  { name: 'MITRE ATT&CK', group: 'Threat technique mapping', icon: 'shield' }
+
 ];
 
 export const workflow = [
@@ -84,5 +88,42 @@ export const projects: Project[] = [
   { id: '04', title: 'Windows endpoint security assessment', category: 'Defensive', kicker: 'Accounts · Policies · Logs', problem: 'Legacy endpoints may have unsupported software and risky local settings.', objective: 'Inspect account permissions, password policy and security-relevant events.', tools: ['Windows 7', 'Event Viewer', 'Local Security Policy'], methods: ['Account / group / privilege inspection', 'Password policy review and SMB risk considerations', 'Local Event ID 4625 analysis'], outcome: 'Recorded legacy Windows exposure and local failed-logon log evidence; specific policy gaps remain evidence-dependent.', skills: ['Endpoint review', 'Security baselines', 'Log interpretation'], evidenceIds: ['EV-09','EV-12'], icon: 'laptop' },
   { id: '05', title: 'Digital forensic investigation', category: 'Forensics', kicker: 'Memory · Integrity', problem: 'Digital artifacts must be examined without losing provenance or evidence integrity.', objective: 'Practice memory-analysis workflow and digest-based verification.', tools: ['Volatility', 'Wireshark', 'SHA-256 utilities'], methods: ['Worked with Practice_1.vmem', 'Reviewed packet/protocol observations', 'Compared SHA-256 digests for evidence verification'], outcome: 'Documented the analysis workflow and checksum integrity validation, without inventing memory artifacts.', skills: ['Memory forensics', 'Integrity checks', 'Documentation'], evidenceIds: ['EV-10','EV-11','EV-14'], icon: 'fingerprint' },
   { id: '06', title: 'SIEM monitoring & detection', category: 'Defensive', kicker: 'Wazuh · Event 4625', problem: 'Endpoint events need reliable collection before centralized detection claims can be made.', objective: 'Configure an agent, examine local log artifacts and troubleshoot ingestion.', tools: ['Wazuh', 'Windows Event Viewer', 'Avast'], methods: ['Wazuh agent setup and rule configuration', 'Event ID 4625 local examination', 'EICAR test detection / Avast quarantine'], outcome: 'Observed local Windows events and EICAR quarantine; end-to-end Wazuh alert ingestion was not confirmed.', skills: ['Event investigation', 'Agent troubleshooting', 'Detection validation'], evidenceIds: ['EV-12','EV-13'], icon: 'shield' },
-  { id: '07', title: 'Phishing response playbook design', category: 'Governance', kicker: 'SOAR simulation · NIST', problem: 'Phishing investigations benefit from a consistent, reviewable decision workflow.', objective: 'Design a safe automation concept and identify relevant security-control coverage.', tools: ['Splunk SOAR concepts', 'NIST SP 800-53', 'Decision logic'], methods: ['Defined simulated incident INC-001', 'Designed extraction, enrichment, branch and notification steps', 'Mapped NIST controls to SOAR capabilities and gaps'], outcome: 'Produced a simulated/conceptual playbook; it was not deployed as functioning production automation.', skills: ['IR workflows', 'Security controls', 'Playbook design'], evidenceIds: [], icon: 'workflow' }
+  { id: '07', title: 'Phishing response playbook design', category: 'Governance', kicker: 'SOAR simulation · NIST', problem: 'Phishing investigations benefit from a consistent, reviewable decision workflow.', objective: 'Design a safe automation concept and identify relevant security-control coverage.', tools: ['Splunk SOAR concepts', 'NIST SP 800-53', 'Decision logic'], methods: ['Defined simulated incident INC-001', 'Designed extraction, enrichment, branch and notification steps', 'Mapped NIST controls to SOAR capabilities and gaps'], outcome: 'Produced a simulated/conceptual playbook; it was not deployed as functioning production automation.', skills: ['IR workflows', 'Security controls', 'Playbook design'], evidenceIds: [], icon: 'workflow' },
+  { id: '08',
+    title: 'PhishLens — Phishing Email Analyzer',
+    category: 'Defensive',
+    kicker: 'Email security · Threat detection',
+    problem: 'Phishing emails use deceptive sender information, suspicious links and malicious attachments to trick users into revealing information or executing harmful content.',
+    objective: 'Build a Python-based analyzer that examines email messages, identifies suspicious indicators and presents findings in a structured risk assessment.',
+    tools: [
+      'Python',
+      'Email parsing',
+      'IOC extraction',
+      'MITRE ATT&CK'
+    ],
+    methods: [
+      'Parsed uploaded .eml email files and extracted message information',
+      'Checked SPF, DKIM and DMARC authentication indicators',
+      'Analyzed sender mismatches, suspicious URLs, lookalike domains and risky attachments',
+      'Extracted indicators of compromise, including domains, IP addresses and SHA-256 hashes',
+      'Calculated a risk score from 0–100 and assigned LOW, MEDIUM or HIGH risk levels',
+      'Mapped phishing techniques to MITRE ATT&CK T1566.001 and T1566.002',
+      'Generated CSV, JSON, HTML and PDF analysis reports',
+      'Created 13 unit tests and refined email parsing behavior'
+    ],
+    outcome: 'Developed a phishing email analysis workflow with risk scoring, indicator extraction, authentication checks, MITRE ATT&CK mapping and multiple report formats.',
+    skills: [
+      'Phishing analysis',
+      'Email security',
+      'Python programming',
+      'Threat detection',
+      'IOC extraction',
+      'Risk assessment',
+      'MITRE ATT&CK'
+    ],
+    evidenceIds: [],
+    icon: 'mail'
+  }
+
+
 ];

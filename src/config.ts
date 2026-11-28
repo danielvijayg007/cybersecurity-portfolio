@@ -14,8 +14,7 @@ export const portfolioConfig = {
   education: {
     qualification: 'MCA (Master of Computer Applications)',
     institution: 'KARNATAK UNIVERSITY, DHARWAD',
-    graduationYear: '2024',
-    training: 'Cybersecurity With GenAI, NIIT'
+    graduationYear: '2024'
   },
   degreeCredential: {
     title: 'Master of Computer Applications',

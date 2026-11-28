@@ -1688,7 +1688,6 @@ function PrintableResume() {
 
         <ResumeSection title="Education">
           <p>{mcaDegree.qualification} · {mcaDegree.university} · {mcaDegree.year}</p>
-          <p className="mt-1">{profile.education.training}</p>
         </ResumeSection>
 
         <ResumeSection title="Certifications">
