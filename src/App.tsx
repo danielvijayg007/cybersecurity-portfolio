@@ -1069,7 +1069,7 @@ function EvidenceGallery({ selectedId, setSelectedId }: {
             index="06"
             eyebrow="Evidence archive"
             title={<>Proof over <span className="text-teal-600">presentation.</span></>}
-            description="A publication-ready structure for technical screenshots. Empty slots are labeled honestly; nothing here is a fabricated scan or terminal result."
+            description="Selected screenshots are taken from the submitted VAPT report and sanitized for public viewing. Items without clear, publishable proof remain labeled as placeholders."
           />
         </Reveal>
 
@@ -1161,9 +1161,6 @@ function EvidenceGallery({ selectedId, setSelectedId }: {
 
         {error && <p role="alert" className="mt-3 text-xs font-semibold text-rose-600">{error}</p>}
 
-        <div className="mt-7 rounded-2xl border border-dashed border-slate-300 bg-white/70 p-5 text-xs leading-6 text-slate-600 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300">
-          <strong className="text-slate-900 dark:text-white">Publishing note:</strong> “Preview locally” displays a screenshot only in your current browser session—it is not uploaded, hosted or saved. To publish real evidence, add sanitized files under <code>public/evidence/</code> and set the matching <code>file</code> paths in <code>src/data.ts</code>. Remove credentials, personal information and routable private details first.
-        </div>
       </div>
 
       <AnimatePresence>
@@ -1682,9 +1679,25 @@ function PrintableResume() {
           </ul>
         </ResumeSection>
 
-        <ResumeSection title="Practical projects">
+        <ResumeSection title="Applied learning documents">
+          <div className="font-bold">Phishing response playbook design</div>
+          <p className="mt-1">
+            Designed a conceptual phishing-incident response workflow around simulated incident INC-001, with structured investigation steps and decision points.
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>Outlined sender and URL extraction, reputation checks, triage decisions and notification steps.</li>
+            <li>Mapped relevant NIST SP 800-53 control coverage to proposed SOAR capabilities and identified gaps.</li>
+            <li>Documented the workflow as a simulation/conceptual design; it was not deployed as production automation.</li>
+          </ul>
+          <div className="mt-4 font-bold">PhishLens — Phishing Email Analyzer</div>
+          <p className="mt-1">
+            Built a Python-based email-analysis workflow covering authentication indicators, suspicious URLs, IOC extraction, risk scoring and structured reporting.
+          </p>
+        </ResumeSection>
+
+        <ResumeSection title="Additional practical projects">
           <p>
-            Wireless WEP capture analysis · Network vulnerability scanning · Web application testing · Windows endpoint assessment · Memory-forensics exercises · SIEM agent troubleshooting · Simulated phishing-response playbook (INC-001)
+            Wireless WEP capture analysis · Network vulnerability scanning · Web application testing · Windows endpoint assessment · Memory-forensics exercises · SIEM agent troubleshooting
           </p>
         </ResumeSection>
 
