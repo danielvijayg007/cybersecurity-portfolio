@@ -6,7 +6,7 @@ import {
   ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, Copy, Download,
   ExternalLink, Eye, FileCheck2, FileDown, FileText, Filter, Github, Image as ImageIcon,
   Linkedin, Mail, MapPin, Menu, Moon, Printer, Send, ShieldCheck,
-  Sun, UploadCloud, X
+  Sun, X
 } from 'lucide-react';
 import { portfolioConfig as profile } from './config';
 import { evidence, findings, phases, projects, skillGroups, tools, workflow } from './data';
@@ -999,48 +999,13 @@ function EvidenceGallery({ selectedId, setSelectedId }: {
   selectedId: string | null;
   setSelectedId: (id: string | null) => void;
 }) {
-  const [overrides, setOverrides] = useState<Record<string, string>>({});
-  const [error, setError] = useState('');
   const [category, setCategory] = useState('All');
-  const fileInput = useRef<HTMLInputElement>(null);
-  const [uploading, setUploading] = useState('');
 
   const categoriesAvailable = ['All', ...Array.from(new Set(evidence.map(e => e.category)))];
   const visible = category === 'All' ? evidence : evidence.filter(e => e.category === category);
   const selected = evidence.find(e => e.id === selectedId);
 
-  const src = (item: Evidence) => overrides[item.id] || item.file;
-
-  const upload = (id: string) => {
-    setUploading(id);
-    setError('');
-    fileInput.current?.click();
-  };
-
-  const onFile = (f: File | undefined) => {
-    if (!f) return;
-
-    if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type)) {
-      setError('Use a PNG, JPG or WebP image.');
-      return;
-    }
-
-    if (f.size > 8_000_000) {
-      setError('Image is too large. Use a file under 8 MB.');
-      return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setOverrides(prev => ({ ...prev, [uploading]: reader.result as string }));
-        setError('');
-      }
-    };
-
-    reader.readAsDataURL(f);
-  };
+  const src = (item: Evidence) => item.file;
 
   const selectedIndex = selected ? evidence.findIndex(e => e.id === selected.id) : -1;
   const move = (delta: number) => {
@@ -1069,7 +1034,7 @@ function EvidenceGallery({ selectedId, setSelectedId }: {
             index="06"
             eyebrow="Evidence archive"
             title={<>Proof over <span className="text-teal-600">presentation.</span></>}
-            description="Selected screenshots are taken from the submitted VAPT report and sanitized for public viewing. Items without clear, publishable proof remain labeled as placeholders."
+            description="Sanitized screenshots from the lab assessment, each tied to a specific finding or claim. Open any item to enlarge it."
           />
         </Reveal>
 
@@ -1104,7 +1069,7 @@ function EvidenceGallery({ selectedId, setSelectedId }: {
                           alt={item.title}
                           loading="lazy"
                           decoding="async"
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                          className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                       )
                       : (
@@ -1131,36 +1096,10 @@ function EvidenceGallery({ selectedId, setSelectedId }: {
                   </div>
                 </button>
 
-                <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 dark:border-slate-700">
-                  <span className={`text-[10px] font-semibold ${src(item) ? 'text-teal-700 dark:text-teal-400' : 'text-slate-400'}`}>
-                    {src(item) ? 'Preview available' : 'Image needed'}
-                  </span>
-                  <button
-                    onClick={() => upload(item.id)}
-                    className="flex items-center gap-1 text-[10px] font-bold text-teal-700 hover:underline dark:text-teal-400"
-                  >
-                    <UploadCloud size={13} /> Preview locally
-                  </button>
-                </div>
               </article>
             </Reveal>
           ))}
         </div>
-
-        <input
-          ref={fileInput}
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          className="sr-only"
-          aria-label="Choose screenshot for local preview"
-          onChange={e => {
-            onFile(e.target.files?.[0]);
-            e.target.value = '';
-          }}
-        />
-
-        {error && <p role="alert" className="mt-3 text-xs font-semibold text-rose-600">{error}</p>}
-
       </div>
 
       <AnimatePresence>
@@ -1182,9 +1121,6 @@ function EvidenceGallery({ selectedId, setSelectedId }: {
                     <p className="max-w-sm text-xs leading-6 text-slate-500 dark:text-slate-400">
                       No source image is attached to this evidence item. This is an intentional placeholder, not a reconstruction.
                     </p>
-                    <button onClick={() => upload(selected.id)} className="button button-outline mt-2 text-xs">
-                      <UploadCloud size={15} /> Preview an image locally
-                    </button>
                   </div>
                 )}
             </div>
@@ -1679,7 +1615,7 @@ function PrintableResume() {
           </ul>
         </ResumeSection>
 
-        <ResumeSection title="Applied learning documents">
+        <ResumeSection title="Selected projects">
           <div className="font-bold">Phishing response playbook design</div>
           <p className="mt-1">
             Designed a conceptual phishing-incident response workflow around simulated incident INC-001, with structured investigation steps and decision points.

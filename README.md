@@ -41,22 +41,22 @@ Open **`src/config.ts`**:
 
 `src/data.ts` is the editable source of truth for:
 
-- Five skill groups and the 15 tools
+- Five skill groups and the tools list
 - Seven assessment workflow stages and nine capstone phases
-- Seven finding topics, each with a validation status and impact-qualified severity
-- Seven practical project cards with problem, objective, methodology, outcome and skills
-- Fifteen evidence items and descriptions
+- Eight findings (F-01 to F-08), each with a validation status and severity
+- Eight project case studies, including PhishLens
+- Evidence items EV-01 to EV-25 that have a published screenshot
 
-Do not alter the evidence statuses unless you have the actual dated proof. In particular: root bind shell on TCP 1524 was observed; VSFTPD backdoor exploitation was **not independently confirmed**; a DVWA `/etc/hostname` response was observed; SQLi effects were tested but no database exfiltration is claimed; Event ID 4625 was locally observed but end-to-end Wazuh alert ingestion was not fully verified; Splunk SOAR was a **conceptual simulated workflow**, not deployed production automation.
+Evidence statuses to keep accurate: the root bind shell on TCP 1524 was observed; VSFTPD backdoor exploitation was **not independently confirmed** (the Nmap NSE script reported it vulnerable); a DVWA `/etc/hostname` response was observed; SQLi was validated as an authentication bypass plus Boolean and time-based behaviour, with only one seeded lab account record returned and no further enumeration; Event ID 4625 was observed locally (23 events) but end-to-end Wazuh alert ingestion was not verified; Splunk SOAR was a conceptual workflow, not deployed automation.
+
+Pending evidence (not yet published): SQLmap run output, risk/remediation table, a Wazuh alert that reached the dashboard, Account Lockout Policy, Burp Suite capture, and the false-condition time-based capture.
 
 ## Add real screenshots
 
 1. Review and redact the actual screenshot. Do not publish passwords, tokens, personal records, unpublished exploits, or confidential internal data.
 2. Save it to `public/evidence/` (prefer compressed `.webp`).
-3. In `src/data.ts`, find the evidence ID and change its `file` from `''` to a path such as `'/evidence/EV-04-root-verification.webp'`.
+3. In `src/data.ts`, add an entry to the `evidence` array with its `file` path (for example `'/evidence/ev-26-name.webp'`) and reference its ID from the relevant project's `evidenceIds`.
 4. Reload the website. Thumbnails and the keyboard-accessible lightbox will use the actual image.
-
-The local image preview control is **ephemeral**; it does not write to disk, store images on the server, or persist across refreshes.
 
 ## Resume
 
@@ -85,7 +85,7 @@ After deploying, replace the `og:image` URL if you prefer a branded raster image
 - Skills/tools cards, interactive seven-stage methodology timeline
 - Nine expandable assessment phases and evidence-qualified findings
 - Client-side filters and seven reusable project case-study dialogs
-- Screenshot gallery with lightbox, arrow-key navigation, Escape-close, focus management, and temporary local previews
+- Screenshot gallery with lightbox, arrow-key navigation, Escape-close and focus management
 - Education and verified-credentials placeholders
 - PDF resume draft + current-config printable resume
 - Safe contact demo with browser validation, optional real endpoint, and no invented sends

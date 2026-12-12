@@ -1,5 +1,5 @@
 export type ProjectCategory = 'Offensive' | 'Defensive' | 'Forensics' | 'Network' | 'Governance';
-export type Severity = 'Critical' | 'High' | 'Impact-dependent' | 'Needs verification';
+export type Severity = 'Critical' | 'High' | 'Medium' | 'Impact-dependent' | 'Needs verification';
 
 export interface SkillGroup {
   title: string;
