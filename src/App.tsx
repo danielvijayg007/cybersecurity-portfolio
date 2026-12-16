@@ -1015,7 +1015,7 @@ function Education() {
                         <div className="mt-auto flex flex-wrap gap-2 pt-5">
                           {documentUrl && <a href={documentUrl} target="_blank" rel="noopener noreferrer" className="button button-outline text-xs"><FileText size={14} /> View certificate</a>}
                           {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className="button button-primary text-xs"><ExternalLink size={14} /> Verify credential</a>}
-                          {!documentUrl && !c.url && <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">Add a certificate file or official verification URL in src/config.ts.</p>}
+                          {!documentUrl && !c.url && <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400"></p>}
                         </div>
                       </div>
                     </article>
