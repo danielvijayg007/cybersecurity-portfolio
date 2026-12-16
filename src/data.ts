@@ -92,7 +92,7 @@ export const evidence: Evidence[] = [
 export const projects: Project[] = [
   {
     id: '09',
-    title: 'Vulnerability Assessment & Penetration Testing — Flagship Lab Assessment',
+    title: 'Vulnerability Assessment & Penetration Testing',
     category: 'Offensive',
     kicker: 'VAPT · Windows · Web applications',
     problem: 'A controlled virtual environment was used to assess exposed services, legacy operating-system risk, intentionally vulnerable web applications and selected endpoint security configurations.',

@@ -293,7 +293,7 @@ function Hero() {
       <div className="container-wide grid border-t border-slate-200 dark:border-slate-800 sm:grid-cols-3">
         <div className="hero-stat"><strong>09</strong><span>Documented assessment phases</span></div>
         <div className="hero-stat"><strong>08</strong><span>Documented practical projects</span></div>
-        <div className="hero-stat"><strong>01</strong><span>Flagship VAPT case study</span></div>
+        <div className="hero-stat"><strong>01</strong><span>VAPT case study</span></div>
       </div>
     </section>
   );
