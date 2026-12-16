@@ -90,6 +90,27 @@ export const evidence: Evidence[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: '09',
+    title: 'Vulnerability Assessment & Penetration Testing — Flagship Lab Assessment',
+    category: 'Offensive',
+    kicker: 'VAPT · Windows · Web applications',
+    problem: 'A controlled virtual environment was used to assess exposed services, legacy operating-system risk, intentionally vulnerable web applications and selected endpoint security configurations.',
+    objective: 'Conduct a structured, authorized assessment; validate selected observations with reproducible evidence; distinguish confirmed results from incomplete or unverified testing; and document practical remediation.',
+    tools: ['Kali Linux', 'Nmap', 'Nessus', 'Metasploitable 2', 'Windows 7', 'DVWA', 'Mutillidae', 'SQLmap', 'Wireshark', 'Volatility', 'Wazuh', 'Hyper-V'],
+    methods: [
+      'Configured a controlled Hyper-V lab with Kali Linux, Windows 7, Metasploitable 2 and intentionally vulnerable web applications',
+      'Performed host discovery, port/service enumeration and Nessus vulnerability-scan review',
+      'Validated root-level identity through the intentionally exposed Metasploitable bind shell on TCP 1524; separate VSFTPD exploit success is not claimed',
+      'Observed DVWA Local File Inclusion and tested Mutillidae SQL injection behavior using baseline, Boolean and time-based comparisons',
+      'Reviewed Windows security settings and locally observed Event ID 4625 failed-logon events',
+      'Practiced memory and packet analysis, verified SHA-256 integrity and documented findings with impact-qualified remediation'
+    ],
+    outcome: 'Produced a structured, evidence-led VAPT case study. Confirmed observations, tool-reported exposure and incomplete validation are explicitly distinguished. End-to-end Wazuh alert ingestion was not fully verified; SQL injection testing stopped at proof of concept and one seeded lab account record.',
+    skills: ['Vulnerability assessment', 'Network enumeration', 'Controlled validation', 'Web application testing', 'Windows security review', 'Log analysis', 'Digital forensics', 'Risk-based reporting'],
+    evidenceIds: ['EV-01','EV-02','EV-20','EV-21','EV-04','EV-17','EV-05','EV-06','EV-18','EV-19','EV-08','EV-25','EV-16','EV-09','EV-10','EV-11','EV-14','EV-12','EV-13','EV-22'],
+    icon: 'shield-check'
+  },
   { id: '01', title: 'Wireless security analysis', category: 'Network', kicker: 'Capture analysis · WEP', problem: 'A captured wireless exchange needed assessment in a controlled learning exercise.', objective: 'Analyze the provided capture and understand historical WEP security weaknesses.', tools: ['Aircrack-ng', 'Wireshark', 'Kali Linux'], methods: ['Reviewed a provided wireless capture', 'Filtered target SSID traffic in Wireshark', 'Used Aircrack-ng on the training data'], outcome: 'Completed the lab capture-analysis/key-recovery exercise; recovered secrets are not published.', skills: ['802.11 analysis', 'Packet filtering', 'Evidence interpretation'], evidenceIds: ['EV-11'], icon: 'wifi' },
   { id: '02', title: 'Network vulnerability scanning', category: 'Offensive', kicker: 'Reconnaissance · Exposure', problem: 'Reachable services can reveal unnecessary exposure and legacy risk.', objective: 'Develop a repeatable method for discovery and vulnerability review.', tools: ['Nmap', 'Nessus', 'Kali Linux'], methods: ['Host and port discovery', 'Service enumeration and scan review', 'Recorded reachability and scan limitations'], outcome: 'Collected network scan evidence while distinguishing identified services from confirmed exploits.', skills: ['Enumeration', 'Vulnerability triage', 'Scope discipline'], evidenceIds: ['EV-01','EV-02','EV-20','EV-21','EV-04','EV-17'], icon: 'radar' },
   { id: '03', title: 'Web application security testing', category: 'Offensive', kicker: 'DVWA · Mutillidae', problem: 'Intentionally vulnerable training apps require impact-aware input validation assessment.', objective: 'Observe LFI and SQLi behavior using repeatable test cases.', tools: ['DVWA', 'Mutillidae', 'SQLmap'], methods: ['LFI file-read validation', 'Baseline and Boolean/time-based response comparison', 'Request-based SQLmap test workflow'], outcome: 'Reproduced LFI, SQLi authentication bypass, Boolean and time-based blind SQLi, error disclosure and stored XSS in training apps; proof of concept only, one seeded account record returned.', skills: ['OWASP testing', 'Evidence comparison', 'Mitigation advice'], evidenceIds: ['EV-05','EV-06','EV-18','EV-19','EV-08','EV-25','EV-16'], icon: 'code' },

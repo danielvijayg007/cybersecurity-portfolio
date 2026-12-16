@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Check,
   ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, Copy, Download,
-  ExternalLink, Eye, FileCheck2, FileDown, FileText, Filter, Github, Image as ImageIcon,
+  ExternalLink, Eye, FileCheck2, FileDown, FileText, Filter, Github,
   Linkedin, Mail, MapPin, Menu, Moon, Printer, Send, ShieldCheck,
   Sun, X
 } from 'lucide-react';
@@ -12,16 +12,14 @@ import { portfolioConfig as profile } from './config';
 import { evidence, findings, phases, projects, skillGroups, tools, workflow } from './data';
 import { FeatureIcon } from './components/Icon';
 import { NetworkVisual } from './components/NetworkVisual';
-import type { Evidence, Project, ProjectCategory } from './types';
+import type { Project, ProjectCategory } from './types';
 
 const links = [
   { label: 'About', href: '#about' },
   { label: 'Expertise', href: '#expertise' },
-  { label: 'Capstone', href: '#capstone' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Evidence', href: '#evidence' },
-  { label: 'Education', href: '#education' },
   { label: 'Certificates', href: '#certificates' },
+  { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' }
 ];
 
@@ -250,14 +248,6 @@ function Hero() {
 
       <div className="container-wide relative grid min-h-[695px] items-center gap-12 pb-18 pt-18 lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:pb-24 lg:pt-22">
         <Reveal>
-          <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-2 text-[10px] font-bold tracking-[.12em] text-teal-800 dark:border-teal-900 dark:bg-teal-950/60 dark:text-teal-300 sm:text-[11px]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-40" />
-              <span className="relative h-2 w-2 rounded-full bg-teal-600" />
-            </span>
-            OPEN TO ENTRY-LEVEL SOC & VAPT OPPORTUNITIES
-          </div>
-
           <p className="mt-9 font-mono text-[11px] font-semibold uppercase tracking-[.2em] text-teal-700 dark:text-teal-400">
             Hello, I'm
           </p>
@@ -277,14 +267,14 @@ function Hero() {
           </p>
 
           <p className="mt-6 max-w-[590px] text-[15px] leading-[1.9] text-slate-600 dark:text-slate-300 sm:text-[16px]">
-            Entry-level cybersecurity candidate building hands-on capability across two complementary tracks: SOC operations (log review, endpoint visibility and detection validation) and VAPT (reconnaissance, vulnerability assessment and controlled web testing). All practical work is performed in learning labs, with findings and limitations documented.
+            Cyberecurity professional with hands-on project experience in SOC operations and Vulnerability Assessment and Penetration Testing (VAPT). Proficient in security log analysis, endpoint monitoring, vulnerability assessment, network reconnaissance, and web application security testing. Skilled in identifying security weaknesses, evaluating risks, and developing actionable remediation recommendations. Strong focus on evidence-based analysis, security best practices, and technical reporting.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a href="#projects" className="button button-primary">
               Explore SOC &amp; VAPT projects <ArrowRight size={17} />
             </a>
-            <a href="?view=resume" target="_blank" rel="noopener noreferrer" className="button button-outline">
+            <a href={profile.resumePdf} target="_blank" rel="noopener noreferrer" className="button button-outline">
               <FileText size={17} /> View resume
             </a>
           </div>
@@ -303,7 +293,7 @@ function Hero() {
       <div className="container-wide grid border-t border-slate-200 dark:border-slate-800 sm:grid-cols-3">
         <div className="hero-stat"><strong>09</strong><span>Documented assessment phases</span></div>
         <div className="hero-stat"><strong>08</strong><span>Documented practical projects</span></div>
-        <div className="hero-stat"><strong>01</strong><span>Evidence-led capstone case study</span></div>
+        <div className="hero-stat"><strong>01</strong><span>Flagship VAPT case study</span></div>
       </div>
     </section>
   );
@@ -330,13 +320,11 @@ function About() {
         <Reveal delay={.1}>
           <div className="relative border-l-2 border-teal-200 pl-7 dark:border-teal-900 sm:pl-9">
             <p className="text-[17px] font-semibold leading-[1.85] text-slate-800 dark:text-slate-100">
-              I am an aspiring cybersecurity professional developing hands-on capability through a comprehensive VAPT capstone and structured laboratory exercises.
-            </p>
+Cybersecurity professional with hands-on project experience in SOC operations and VAPT, covering security monitoring, log analysis, vulnerability assessment, network reconnaissance, and web application security testing.            </p>
             <p className="mt-5 text-[15px] leading-[1.95] text-slate-600 dark:text-slate-300">
-              My work spans network enumeration, controlled exploitation, intentionally vulnerable web applications, Windows security reviews, packet inspection, memory-forensics practice, local security event analysis, and evidence-integrity checks. The common thread is a methodical approach: define scope, examine systems, verify what the evidence supports, and recommend actionable improvements.
-            </p>
+Apply a systematic, risk-based assessment methodology encompassing scope definition, reconnaissance, vulnerability analysis, controlled testing, evidence validation, risk evaluation, and remediation planning to deliver accurate findings and actionable security recommendations.            </p>
             <p className="mt-5 text-[15px] leading-[1.95] text-slate-600 dark:text-slate-300">
-              I place equal emphasis on responsible testing and technical communication. Findings in this portfolio distinguish verified outcomes from configuration reviews, simulations, or investigations where full validation was not achieved.
+              I have documented the work with an emphasis on responsible testing and clear technical communication. Each case study distinguishes verified outcomes from configuration reviews, simulations, and investigations where full validation was not achieved.
             </p>
           </div>
 
@@ -654,106 +642,15 @@ function Findings() {
   );
 }
 
-function Capstone() {
-  return (
-    <section id="capstone" className="section-pad bg-[#f8fafc] dark:bg-[#0a151c]">
-      <div className="container-wide">
-        <Reveal>
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[.12em] text-teal-700 dark:border-teal-900 dark:bg-slate-900 dark:text-teal-300">
-            <ShieldCheck size={13} /> Flagship case study
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr]">
-            <div>
-              <SectionHeading
-                index="04"
-                eyebrow="Featured capstone"
-                title={<>Vulnerability Assessment <span className="text-teal-600">& Penetration Testing.</span></>}
-                description="A multi-phase, authorized cybersecurity assessment covering virtual infrastructure, deliberately vulnerable services, web applications, endpoint security, forensics, monitoring and reporting."
-              />
-            </div>
-
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-[#14232c]">
-              <div className="eyebrow">Assessment at a glance</div>
-              <div className="mt-5 grid grid-cols-3 gap-3">
-                <div><strong className="block text-[30px] font-extrabold tracking-tight text-slate-900 dark:text-white">09</strong><span className="text-[10px] uppercase tracking-wide text-slate-500">Phases</span></div>
-                <div><strong className="block text-[30px] font-extrabold tracking-tight text-slate-900 dark:text-white">07</strong><span className="text-[10px] uppercase tracking-wide text-slate-500">Finding topics</span></div>
-                <div><strong className="block text-[30px] font-extrabold tracking-tight text-slate-900 dark:text-white">03</strong><span className="text-[10px] uppercase tracking-wide text-slate-500">Core VMs</span></div>
-              </div>
-              <div className="mt-5 border-t border-slate-100 pt-5 text-xs leading-6 text-slate-600 dark:border-slate-700 dark:text-slate-300">
-                Scope: Kali Linux, Windows 7, Metasploitable 2, DVWA, Mutillidae and associated lab tooling. These are portfolio scope counts, not scan results.
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="mt-10 grid gap-4 lg:grid-cols-[1.05fr_.95fr]">
-          <Reveal>
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-[#14232c] sm:p-7">
-              <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white">Project objectives</h3>
-              <ul className="mt-5 grid gap-3">
-                {[
-                  'Identify exposed services and security weaknesses',
-                  'Assess legacy operating system security',
-                  'Validate selected flaws through controlled tests',
-                  'Evaluate intentionally vulnerable web applications',
-                  'Examine memory, packet and log evidence',
-                  'Review monitoring and response workflows',
-                  'Document risk-based remediation guidance'
-                ].map(x => (
-                  <li key={x} className="flex gap-3 text-[13px] leading-6 text-slate-600 dark:text-slate-300">
-                    <Check size={17} className="mt-1 shrink-0 text-teal-600" />{x}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={.08}>
-            <div className="h-full rounded-2xl border border-teal-200 bg-[#e9f7f4] p-6 dark:border-teal-900 dark:bg-[#102d2d] sm:p-7">
-              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-white text-teal-700 dark:bg-teal-950 dark:text-teal-400">
-                <ShieldCheck size={21} />
-              </div>
-              <h3 className="text-[17px] font-extrabold text-slate-900 dark:text-white">Scope & professional ethics</h3>
-              <p className="mt-3 text-[13px] leading-7 text-slate-600 dark:text-slate-300">
-                All exploitation and security validation were performed within intentionally vulnerable systems in an authorized virtual laboratory. The work does not represent client engagements, production compromise or professional employment.
-              </p>
-              <div className="mt-6 rounded-xl border border-teal-200 bg-white/65 p-4 text-xs leading-6 text-teal-900 dark:border-teal-800 dark:bg-teal-950/30 dark:text-teal-200">
-                <strong>Evidence policy:</strong> Confirmed observations are separated from potential impact and incomplete validation; sensitive target details should be removed before screenshots are published.
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        <WorkflowTimeline />
-        <Phases />
-        <Findings />
-
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#14232c] sm:p-6">
-          <div className="flex items-center gap-3">
-            <IconBox name="file-text" />
-            <div>
-              <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">Complete VAPT report</h4>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Attach a redacted, publication-safe PDF in the project configuration.</p>
-            </div>
-          </div>
-
-          {profile.vaptReportPdf
-            ? <a href={profile.vaptReportPdf} target="_blank" rel="noopener noreferrer" className="button button-outline"><FileText size={16} /> View full report</a>
-            : <span title="Add vaptReportPdf in src/config.ts" className="button button-muted cursor-not-allowed" aria-disabled="true"><FileText size={16} /> Report not uploaded</span>}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function ProjectModal({ project, onClose, onEvidence }: {
   project: Project;
   onClose: () => void;
   onEvidence: (id: string) => void;
 }) {
+  const projectEvidence = evidence.filter(item => project.evidenceIds.includes(item.id));
+
   return (
-    <Modal title={project.title} onClose={onClose}>
+    <Modal title={project.title} onClose={onClose} wide>
       <div className="flex items-center gap-3">
         <IconBox name={project.icon} />
         <div>
@@ -794,23 +691,43 @@ function ProjectModal({ project, onClose, onEvidence }: {
         </div>
       </div>
 
-      <div className="mt-7 border-t border-slate-200 pt-6 dark:border-slate-700">
-        <div className="detail-label">Screenshot evidence</div>
-        {project.evidenceIds.length
-          ? (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {project.evidenceIds.map(id => (
-                <button
-                  key={id}
-                  onClick={() => { onClose(); onEvidence(id); }}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-teal-700 hover:border-teal-400 dark:border-slate-700 dark:bg-slate-800 dark:text-teal-400"
-                >
-                  {id} <ArrowUpRight size={12} className="ml-1 inline" />
-                </button>
-              ))}
-            </div>
-          )
-          : <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">No verified public screenshots attached. A simulated workflow outline is documented above.</p>}
+      {project.id === '09' && (
+        <div className="mt-8 border-t border-slate-200 pt-7 dark:border-slate-700">
+          <div className="eyebrow">Case study details</div>
+          <h4 className="mt-2 text-xl font-extrabold text-slate-900 dark:text-white">Assessment workflow & validation</h4>
+          <p className="mt-2 max-w-3xl text-xs leading-6 text-slate-500 dark:text-slate-400">
+            The phases, findings and outcomes below preserve the limits of the original lab evidence. Confirmed observations are not presented as production compromise or client testing.
+          </p>
+          <WorkflowTimeline />
+          <Phases />
+          <Findings />
+        </div>
+      )}
+
+      <div className="mt-8 border-t border-slate-200 pt-6 dark:border-slate-700">
+        <div className="detail-label">Screenshot evidence · {projectEvidence.length} images</div>
+        {projectEvidence.length ? (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {projectEvidence.map(item => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => { onClose(); onEvidence(item.id); }}
+                className="group overflow-hidden rounded-xl border border-slate-200 bg-white text-left transition hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+              >
+                <div className="flex h-36 items-center justify-center overflow-hidden bg-slate-50 p-2 dark:bg-slate-950">
+                  <img src={item.file} alt={item.title} loading="lazy" decoding="async" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
+                </div>
+                <div className="p-3">
+                  <div className="font-mono text-[10px] font-bold text-teal-700 dark:text-teal-400">{item.id} · {item.category}</div>
+                  <div className="mt-1 text-xs font-bold leading-5 text-slate-900 dark:text-white">{item.title}</div>
+                  <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-slate-500 dark:text-slate-400">{item.description}</p>
+                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-teal-700 dark:text-teal-400">Enlarge evidence <ArrowUpRight size={11} /></span>
+                </div>
+              </button>
+            ))}
+          </div>
+        ) : <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">No verified public screenshots are attached to this project.</p>}
       </div>
     </Modal>
   );
@@ -830,7 +747,7 @@ function Projects({ openEvidence }: { openEvidence: (id: string) => void }) {
   const [selected, setSelected] = useState<Project | null>(null);
 
   // Put the two target-role proof points first, then supporting technical work.
-  const priority = ['08', '06', '03', '02', '05', '04', '07', '01'];
+  const priority = ['09', '08', '06', '03', '02', '05', '04', '07', '01'];
   const visible = useMemo(() => {
     const ordered = [...projects].sort((a, b) => priority.indexOf(a.id) - priority.indexOf(b.id));
     return filter === 'All' ? ordered : ordered.filter(p => p.category === filter);
@@ -841,10 +758,10 @@ function Projects({ openEvidence }: { openEvidence: (id: string) => void }) {
       <div className="container-wide">
         <Reveal>
           <SectionHeading
-            index="05"
+            index="04"
             eyebrow="Selected practical work"
             title={<>Applied learning, <span className="text-teal-600">documented.</span></>}
-            description="Eight practical projects spanning phishing analysis, SIEM/endpoint monitoring, VAPT, network assessment and digital forensics—with observed results and honest limitations."
+            description="Nine practical projects spanning a flagship VAPT case study, phishing analysis, SIEM/endpoint monitoring, network assessment and digital forensics—with screenshots embedded in the relevant case studies and honest limitations."
           />
         </Reveal>
 
@@ -999,14 +916,7 @@ function EvidenceGallery({ selectedId, setSelectedId }: {
   selectedId: string | null;
   setSelectedId: (id: string | null) => void;
 }) {
-  const [category, setCategory] = useState('All');
-
-  const categoriesAvailable = ['All', ...Array.from(new Set(evidence.map(e => e.category)))];
-  const visible = category === 'All' ? evidence : evidence.filter(e => e.category === category);
   const selected = evidence.find(e => e.id === selectedId);
-
-  const src = (item: Evidence) => item.file;
-
   const selectedIndex = selected ? evidence.findIndex(e => e.id === selected.id) : -1;
   const move = (delta: number) => {
     if (selectedIndex >= 0) {
@@ -1016,128 +926,34 @@ function EvidenceGallery({ selectedId, setSelectedId }: {
 
   useEffect(() => {
     if (!selectedId) return;
-
     const key = (ev: KeyboardEvent) => {
       if (ev.key === 'ArrowRight') move(1);
       if (ev.key === 'ArrowLeft') move(-1);
     };
-
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   });
 
   return (
-    <section id="evidence" className="section-pad bg-[#f8fafc] dark:bg-[#0a151c]">
-      <div className="container-wide">
-        <Reveal>
-          <SectionHeading
-            index="06"
-            eyebrow="Evidence archive"
-            title={<>Proof over <span className="text-teal-600">presentation.</span></>}
-            description="Sanitized screenshots from the lab assessment, each tied to a specific finding or claim. Open any item to enlarge it."
-          />
-        </Reveal>
-
-        <div className="mt-9 flex flex-wrap gap-2" role="group" aria-label="Filter evidence by category">
-          {categoriesAvailable.map(c => (
-            <button
-              key={c}
-              onClick={() => setCategory(c)}
-              aria-pressed={category === c}
-              className={`filter-chip ${category === c ? 'filter-active' : ''}`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {visible.map((item, i) => (
-            <Reveal key={item.id} delay={Math.min(i * .025, .15)}>
-              <article className="evidence-card">
-                <button
-                  type="button"
-                  onClick={() => setSelectedId(item.id)}
-                  className="group block w-full text-left"
-                  aria-label={`Open ${item.title} preview`}
-                >
-                  <div className="evidence-visual">
-                    {src(item)
-                      ? (
-                        <img
-                          src={src(item)}
-                          alt={item.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
-                        />
-                      )
-                      : (
-                        <div className="flex h-full flex-col items-center justify-center gap-3 text-slate-400 dark:text-slate-500">
-                          <span className="flex h-13 w-13 items-center justify-center rounded-2xl border border-slate-200 bg-white/85 text-teal-600 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-teal-400">
-                            <FeatureIcon name={item.icon} size={24} />
-                          </span>
-                          <span className="font-mono text-[10px] uppercase tracking-[.16em]">Evidence placeholder</span>
-                        </div>
-                      )}
-
-                    <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white/95 text-slate-600 opacity-0 shadow-sm transition group-hover:opacity-100 group-focus-visible:opacity-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-                      <Eye size={16} />
-                    </span>
-                  </div>
-
-                  <div className="p-4">
-                    <div className="mb-2 flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] text-teal-700 dark:text-teal-400">{item.id}</span>
-                      <span className="text-[10px] text-slate-400">{item.category}</span>
-                    </div>
-                    <h3 className="text-[12px] font-extrabold leading-5 text-slate-900 dark:text-white">{item.title}</h3>
-                    <p className="mt-1.5 line-clamp-2 min-h-10 text-[11px] leading-5 text-slate-500 dark:text-slate-400">{item.description}</p>
-                  </div>
-                </button>
-
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {selected && (
-          <Modal title={`Evidence ${selected.id}: ${selected.title}`} onClose={() => setSelectedId(null)} wide>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] font-bold text-teal-700 dark:text-teal-400">{selected.id} / {selected.category}</span>
-            </div>
-            <h3 className="mt-2 text-[22px] font-extrabold tracking-tight text-slate-900 dark:text-white">{selected.title}</h3>
-            <p className="mt-2 text-[13px] leading-6 text-slate-600 dark:text-slate-300">{selected.description}</p>
-
-            <div className="mt-6 flex min-h-[270px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950/40">
-              {src(selected)
-                ? <img src={src(selected)} alt={`${selected.title} enlarged evidence preview`} className="max-h-[56vh] w-full object-contain" />
-                : (
-                  <div className="flex flex-col items-center gap-3 p-10 text-center">
-                    <ImageIcon size={33} className="text-slate-400" />
-                    <strong className="text-sm text-slate-700 dark:text-slate-200">Awaiting verified screenshot</strong>
-                    <p className="max-w-sm text-xs leading-6 text-slate-500 dark:text-slate-400">
-                      No source image is attached to this evidence item. This is an intentional placeholder, not a reconstruction.
-                    </p>
-                  </div>
-                )}
-            </div>
-
-            <div className="mt-5 flex items-center justify-between gap-3">
-              <button onClick={() => move(-1)} className="button button-outline text-xs">
-                <ChevronLeft size={16} /> Previous
-              </button>
-              <span className="font-mono text-[10px] text-slate-400">{selectedIndex + 1} / {evidence.length}</span>
-              <button onClick={() => move(1)} className="button button-outline text-xs">
-                Next <ChevronRight size={16} />
-              </button>
-            </div>
-          </Modal>
-        )}
-      </AnimatePresence>
-    </section>
+    <AnimatePresence>
+      {selected && (
+        <Modal title={`Evidence ${selected.id}: ${selected.title}`} onClose={() => setSelectedId(null)} wide>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-[11px] font-bold text-teal-700 dark:text-teal-400">{selected.id} / {selected.category}</span>
+          </div>
+          <h3 className="mt-2 text-[22px] font-extrabold tracking-tight text-slate-900 dark:text-white">{selected.title}</h3>
+          <p className="mt-2 text-[13px] leading-6 text-slate-600 dark:text-slate-300">{selected.description}</p>
+          <div className="mt-6 flex min-h-[270px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950/40">
+            <img src={selected.file} alt={`${selected.title} enlarged evidence preview`} className="max-h-[65vh] w-full object-contain" />
+          </div>
+          <div className="mt-5 flex items-center justify-between gap-3">
+            <button onClick={() => move(-1)} className="button button-outline text-xs"><ChevronLeft size={16} /> Previous</button>
+            <span className="font-mono text-[10px] text-slate-400">{selectedIndex + 1} / {evidence.length}</span>
+            <button onClick={() => move(1)} className="button button-outline text-xs">Next <ChevronRight size={16} /></button>
+          </div>
+        </Modal>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -1168,43 +984,11 @@ function Education() {
 
   return (
     <>
-      <section id="education" className="section-pad bg-white dark:bg-[#0d1920]">
-        <div className="container-wide">
-          <Reveal>
-            <SectionHeading
-              index="07"
-              eyebrow="Academic background"
-              title={<>Education & <span className="text-teal-600">qualification.</span></>}
-              description="Academic education and professional learning, presented separately for clarity."
-            />
-          </Reveal>
-          <Reveal delay={.08}>
-            <article className="mt-10 grid items-center gap-7 rounded-[24px] border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-[#14232c] sm:p-7 lg:grid-cols-[220px_1fr] lg:gap-10">
-              <button type="button" onClick={() => setPreviewOpen(true)} aria-label="Enlarge MCA degree certificate" className="group relative mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-ring dark:border-slate-700">
-                <img src={credential.image} alt="Public redacted MCA degree certificate" className="h-[290px] w-full rounded-lg object-contain" loading="lazy" decoding="async" />
-                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-slate-900 shadow-md"><Eye size={15} /> Enlarge</span>
-              </button>
-              <div>
-                <span className="inline-flex rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.1em] text-teal-800 dark:border-teal-900 dark:bg-teal-950 dark:text-teal-300">Academic degree</span>
-                <h3 className="mt-4 text-xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-2xl">{credential.title} (MCA)</h3>
-                <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">{credential.university}</p>
-                <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">Examination: {credential.examination} · {credential.classification} · Conferred: {credential.conferralDate}.</p>
-                <p className="mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">The public copy redacts personal registration details and document identifiers.</p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a href={credential.pdf} target="_blank" rel="noopener noreferrer" className="button button-primary"><FileText size={17} /> View degree PDF <ExternalLink size={14} /></a>
-                  <a href={credential.pdf} download="MCA-Degree-Public-Redacted.pdf" className="button button-outline"><Download size={17} /> Download public copy</a>
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        </div>
-      </section>
-
       <section id="certificates" className="section-pad bg-[#f8fafc] dark:bg-[#0a151c]">
         <div className="container-wide">
           <Reveal>
             <SectionHeading
-              index="08"
+              index="05"
               eyebrow="Professional development"
               title={<>Certificates & <span className="text-teal-600">digital badges.</span></>}
               description="Course certificates, digital badges and workshop achievements. Select a preview to enlarge it; use the document and verification links on each card."
@@ -1240,6 +1024,46 @@ function Education() {
               })}
             </div>
           ) : <p className="mt-8 text-sm text-slate-500">No credentials have been added yet.</p>}
+        </div>
+      </section>
+
+      <section id="education" className="section-pad bg-white dark:bg-[#0d1920]">
+        <div className="container-wide">
+          <Reveal>
+            <SectionHeading
+              index="06"
+              eyebrow="Academic background"
+              title={<>Education & <span className="text-teal-600">qualification.</span></>}
+              description="Academic education and professional learning, presented separately for clarity."
+            />
+          </Reveal>
+          <Reveal delay={.08}>
+            <article className="mt-10 grid items-center gap-7 rounded-[24px] border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-[#14232c] sm:p-7 lg:grid-cols-[220px_1fr] lg:gap-10">
+              <button type="button" onClick={() => setPreviewOpen(true)} aria-label="Enlarge MCA degree certificate" className="group relative mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-ring dark:border-slate-700">
+                <img src={credential.image} alt="Public redacted MCA degree certificate" className="h-[290px] w-full rounded-lg object-contain" loading="lazy" decoding="async" />
+                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-slate-900 shadow-md"><Eye size={15} /> Enlarge</span>
+              </button>
+              <div>
+                <span className="inline-flex rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.1em] text-teal-800 dark:border-teal-900 dark:bg-teal-950 dark:text-teal-300">Academic degree</span>
+                <h3 className="mt-4 text-xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-2xl">{credential.title} (MCA)</h3>
+                <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">{credential.university}</p>
+                <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">Examination: {credential.examination} · {credential.classification} · Conferred: {credential.conferralDate}.</p>
+                <p className="mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">The public copy redacts personal registration details and document identifiers.</p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a href={credential.pdf} target="_blank" rel="noopener noreferrer" className="button button-primary"><FileText size={17} /> View degree PDF <ExternalLink size={14} /></a>
+                  <a href={credential.pdf} download="MCA-Degree-Public-Redacted.pdf" className="button button-outline"><Download size={17} /> Download public copy</a>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+          <Reveal delay={.12}>
+            <article className="mt-5 rounded-[24px] border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-[#14232c] sm:p-7">
+              <span className="inline-flex rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.1em] text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">Undergraduate degree</span>
+              <h3 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-white">Bachelor of Computer Applications (BCA)</h3>
+              <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">Veerashaiva Degree College, Bellari</p>
+              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">2022 · CGPA: 7.56/10</p>
+            </article>
+          </Reveal>
         </div>
       </section>
 
@@ -1284,18 +1108,17 @@ function Resume() {
           </div>
 
           <h2 className="max-w-[780px] text-[clamp(1.7rem,3.3vw,2.75rem)] font-extrabold tracking-[-.045em]">
-            A concise resume for security-focused opportunities.
+            Download my current cybersecurity resume.
           </h2>
 
           <p className="mt-4 max-w-[760px] text-sm leading-7 text-slate-300">
-            Professional summary, assessment methods, hands-on lab projects,
-            technical skills, education and contact details.
+            ATS-friendly summary of my cybersecurity skills, practical projects, certifications, education and contact details.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
           <a
-            href="?view=resume"
+            href={profile.resumePdf}
             target="_blank"
             rel="noopener noreferrer"
             className="button bg-teal-500 text-white hover:bg-teal-600"
@@ -1366,7 +1189,7 @@ function Contact() {
       <div className="container-wide grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
         <Reveal>
           <SectionHeading
-            index="08"
+            index="07"
             eyebrow="Let's connect"
             title={<>Working toward <span className="text-teal-600">what's next.</span></>}
             description="Open to opportunities in cybersecurity, vulnerability assessment, penetration testing, SOC analysis and security operations."
@@ -1603,7 +1426,7 @@ function PrintableResume() {
           <p className="mt-1"><strong>Frameworks:</strong> NIST CSF/SP 800-53, CIS Controls, OWASP WSTG, ISO/IEC 27001 and MITRE ATT&CK familiarity.</p>
         </ResumeSection>
 
-        <ResumeSection title="Featured capstone">
+        <ResumeSection title="Featured project">
           <div className="font-bold">Vulnerability Assessment & Penetration Testing — Comprehensive Cybersecurity Lab Assessment</div>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>Configured Kali Linux, Windows 7 and Metasploitable 2 in a constrained Hyper-V lab.</li>
@@ -1712,10 +1535,9 @@ export default function App() {
         <About />
         <Expertise />
         <Tools />
-        <Capstone />
         <Projects openEvidence={setSelectedEvidence} />
-        <EvidenceGallery selectedId={selectedEvidence} setSelectedId={setSelectedEvidence} />
         <Education />
+        <EvidenceGallery selectedId={selectedEvidence} setSelectedId={setSelectedEvidence} />
         <Resume />
         <Contact />
       </main>

@@ -6,7 +6,7 @@ export const portfolioConfig = {
   fullName: 'DANIEL VIJAY GORREMACHU',
   shortName: 'DANIEL GORREMACHU',
   role: 'Entry-Level SOC & VAPT Candidate',
-  subtitle: 'SOC ANALYST (L1)  /  VULNERABILITY ASSESSMENT  /  PENETRATION TESTING',
+  subtitle: 'SOC ANALYST  /  VULNERABILITY ASSESSMENT  /  PENETRATION TESTING',
   email: 'danielvijayg.off@gmail.com',
   linkedIn: 'https://www.linkedin.com/in/danielvijayg007/',
   github: 'https://github.com/danielvijayg007',

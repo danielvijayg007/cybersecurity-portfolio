@@ -42,10 +42,10 @@ Open **`src/config.ts`**:
 `src/data.ts` is the editable source of truth for:
 
 - Five skill groups and the tools list
-- Seven assessment workflow stages and nine capstone phases
+- Seven assessment workflow stages and nine VAPT case-study phases
 - Eight findings (F-01 to F-08), each with a validation status and severity
-- Eight project case studies, including PhishLens
-- Evidence items EV-01 to EV-25 that have a published screenshot
+- Nine project case studies, including the flagship VAPT assessment and PhishLens
+- Evidence items EV-01 to EV-25 that have a published screenshot, shown inside the related project case studies
 
 Evidence statuses to keep accurate: the root bind shell on TCP 1524 was observed; VSFTPD backdoor exploitation was **not independently confirmed** (the Nmap NSE script reported it vulnerable); a DVWA `/etc/hostname` response was observed; SQLi was validated as an authentication bypass plus Boolean and time-based behaviour, with only one seeded lab account record returned and no further enumeration; Event ID 4625 was observed locally (23 events) but end-to-end Wazuh alert ingestion was not verified; Splunk SOAR was a conceptual workflow, not deployed automation.
 
@@ -60,10 +60,9 @@ Pending evidence (not yet published): SQLmap run output, risk/remediation table,
 
 ## Resume
 
-- `public/resume.pdf` is a professional **placeholder-bearing draft**, downloadable immediately from the site.
-- `/?view=resume` opens a print-friendly React resume using `src/config.ts`; click **Print / Save as PDF**.
-- After editing personal details, export the updated print view to PDF and replace `public/resume.pdf`.
-- The included generator `scripts/generate_resume_pdf.py` can regenerate the placeholder PDF if you have Python + ReportLab. Its textual placeholders are separate from the React config.
+- `public/resume.pdf` is the completed cybersecurity resume currently linked from the site.
+- `/?view=resume` opens a print-friendly React resume using `src/config.ts`; click **Print / Save as PDF** if you want to generate a refreshed copy.
+- When the resume changes, replace `public/resume.pdf` with the approved final PDF. Do not regenerate a placeholder version.
 
 ## VAPT report PDF
 
@@ -85,9 +84,9 @@ After deploying, replace the `og:image` URL if you prefer a branded raster image
 - Skills/tools cards, interactive seven-stage methodology timeline
 - Nine expandable assessment phases and evidence-qualified findings
 - Client-side filters and seven reusable project case-study dialogs
-- Screenshot gallery with lightbox, arrow-key navigation, Escape-close and focus management
-- Education and verified-credentials placeholders
-- PDF resume draft + current-config printable resume
+- Project-specific screenshot evidence with enlarged lightbox and arrow-key navigation
+- Certificates section followed by education and qualification details
+- Completed ATS-friendly resume PDF + current-config printable resume
 - Safe contact demo with browser validation, optional real endpoint, and no invented sends
 - Reduced-motion behavior, labels, landmarks and responsive layouts
 
@@ -110,7 +109,6 @@ public/
   favicon.svg
   _redirects               # Netlify fallback
 scripts/
-  generate_resume_pdf.py   # Optional Python draft generator
 ```
 
 ### Ethical publishing note
